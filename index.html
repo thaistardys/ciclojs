@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ciclo.js</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="main-header">
+        <button id="btn-novo-ciclo" class="btn-primary">+ Novo Ciclo</button>
+        <div class="logo">ciclo.js</div>
+    </header>
+
+    <main class="main-container">
+        <section class="summary-panel">
+            <div class="card" id="card-periodo-fertil">
+                <h3>Próximo Período Fértil</h3>
+                <p class="card-data em-espera" id="txt-periodo-fertil">Aguardando dados iniciais...</p>
+            </div>
+            <div class="card" id="card-proximo-ciclo">
+                <h3>Próximo Ciclo Menstrual</h3>
+                <p class="card-data em-espera" id="txt-proximo-ciclo">Configure seu ciclo acima</p>
+            </div>
+            <div class="action-buttons">
+                <button id="btn-editar-historico" class="btn-secondary-outline">⚙️ Editar Dados</button>
+                <button id="btn-reset-app" class="btn-danger-outline">🗑️ Limpar Tudo</button>
+            </div>
+        </section>
+
+        <section class="calendar-section">
+            <div class="calendar-header">
+                <button id="btn-prev-mes">«</button>
+                <h2 id="calendar-month-year"></h2>
+                <button id="btn-next-mes">»</button>
+            </div>
+            <div class="calendar-weekdays">
+                <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
+            </div>
+            <div id="calendar-grid" class="calendar-grid"></div>
+        </section>
+    </main>
+
+    <div id="modal-sintomas" class="modal-overlay hidden">
+        <div class="modal-content">
+            <span class="close-modal" id="btn-close-modal">&times;</span>
+            <h3 id="modal-title"></h3>
+            <form id="form-sintomas">
+                <div class="form-group">
+                    <label>Como está seu humor?</label>
+                    <div class="emoji-selector">
+                        <input type="radio" name="humor" value="raiva" id="h-raiva"><label for="h-raiva">😡</label>
+                        <input type="radio" name="humor" value="triste" id="h-triste"><label for="h-triste">😢</label>
+                        <input type="radio" name="humor" value="feliz" id="h-feliz"><label for="h-feliz">😊</label>
+                    </div>
+                </div>
+                <div class="form-group toggle-group">
+                    <label>Está com cólica?</label>
+                    <label class="switch">
+                        <input type="checkbox" id="chk-colica">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label><input type="checkbox" id="chk-fluxo"> Registrar Fluxo / Sangramento</label>
+                </div>
+                <div id="area-fluxo-condicional" class="conditional-area hidden">
+                    <label>Tipo de fluxo:</label>
+                    <div class="radio-vertical">
+                        <label><input type="radio" name="tipo-fluxo" value="normal" checked> Fluxo Regular</label>
+                        <label><input type="radio" name="tipo-fluxo" value="antecipado"> Ciclo Antecipado</label>
+                        <label><input type="radio" name="tipo-fluxo" value="esporadico"> Fluxo Esporádico</label>
+                    </div>
+                    <div class="checkbox-subgroup">
+                        <label><input type="checkbox" id="chk-fim-antecipado"> Fim Antecipado</label>
+                        <label><input type="checkbox" id="chk-retorno-fluxo"> Retorno de Fluxo</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="txt-anotacoes">Anotações:</label>
+                    <textarea id="txt-anotacoes" rows="3" placeholder="Sintomas..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary w-100">Salvar Registro</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-setup" class="modal-overlay hidden">
+        <div class="modal-content">
+            <span class="close-modal" id="btn-close-setup">&times;</span>
+            <h3>Configuração do Ciclo</h3>
+            <p class="modal-desc">Insira a data de início das 3 últimas menstruações:</p>
+            <form id="form-setup">
+                <div class="form-group"><label>1ª Mais recente:</label><input type="date" id="date-ciclo-1" required></div>
+                <div class="form-group"><label>2ª Anterior:</label><input type="date" id="date-ciclo-2" required></div>
+                <div class="form-group"><label>3ª Mais antiga:</label><input type="date" id="date-ciclo-3" required></div>
+                <button type="submit" class="btn-primary w-100">Calcular e Iniciar</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-reset" class="modal-overlay hidden">
+        <div class="modal-content text-center">
+            <h3 class="color-danger">⚠️ Apagar dados?</h3>
+            <p class="modal-desc">Esta ação apagará permanentemente todo o seu histórico.</p>
+            <div class="action-buttons">
+                <button id="btn-cancelar-reset" class="btn-secondary-outline">Cancelar</button>
+                <button id="btn-confirmar-reset" class="btn-danger">Apagar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="tooltip-global" class="tooltip hidden"></div>
+    <footer class="main-footer">
+					 <p>&copy; 2026 Ciclo.js - Monitoramento de Saúde Menstrual</p>
+				</footer>
+</body>
+</html>
