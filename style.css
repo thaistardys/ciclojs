@@ -1,0 +1,484 @@
+/* Definições Gerais e Paleta de Cores */
+:root {
+    --bg-general: #F9F7F7;
+    --bg-card: #FFFFFF;
+    --color-primary: #B5EAD7;
+    --color-secondary: #7A8B99;
+    --color-alert: #FFDAC1;
+    --color-danger: #FFB7B2;
+    --text-dark: #333333;
+    --border-color: #E0E0E0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-general);
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-size: 16px;
+}
+
+/* Header */
+.main-header {
+    background-color: var(--bg-card);
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 1.3rem;
+    color: var(--color-secondary);
+}
+
+/* Layout Padrão: Mobile First (Uma Coluna) */
+.main-container {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Painel de Resumo */
+.summary-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.card {
+    background-color: var(--bg-card);
+    padding: 1.25rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    border-left: 5px solid var(--color-secondary);
+}
+
+#card-periodo-fertil { border-left-color: #C7CEEA; }
+#card-proximo-ciclo { border-left-color: var(--color-primary); }
+
+.card h3 {
+    font-size: 0.85rem;
+    color: var(--color-secondary);
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+}
+
+.card-data {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.card-data.em-espera {
+    font-size: 0.95rem;
+    color: var(--color-secondary);
+    font-weight: normal;
+    font-style: italic;
+}
+
+/* Grupo de Botões de Ação */
+.action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+/* Calendário */
+.calendar-section {
+    background-color: var(--bg-card);
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.calendar-header h2 {
+    font-size: 1.2rem;
+}
+
+.calendar-header button {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--color-secondary);
+    padding: 0.5rem 1rem;
+}
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.85rem;
+    color: var(--color-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+/* Dias do Calendário */
+.calendar-day {
+    aspect-ratio: 1;
+    background-color: var(--bg-general);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.calendar-day.empty {
+    background: transparent;
+    cursor: default;
+}
+
+.calendar-day.menstrual { background-color: #FFB7B2 !important; }
+.calendar-day.fertil { background-color: #E2F0CB !important; }
+.calendar-day.alerta-fluxo { background-color: var(--color-alert) !important; }
+
+/* Botões */
+.btn-primary, .btn-secondary-outline, .btn-danger-outline, .btn-danger {
+    border: none;
+    padding: 0.75rem 1rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: #2C4A3E;
+}
+
+.btn-secondary-outline {
+    background: transparent;
+    border: 1px solid var(--color-secondary);
+    color: var(--color-secondary);
+}
+
+.btn-danger-outline {
+    background: transparent;
+    border: 1px solid #FFB7B2;
+    color: #A85751;
+}
+
+.btn-danger {
+    background-color: var(--color-danger);
+    color: #A85751;
+}
+
+.btn-primary:hover, .btn-danger:hover {
+    filter: brightness(0.95);
+}
+
+.w-100 { width: 100%; }
+
+/* Modais Universais */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 100;
+}
+
+.modal-content {
+    background-color: var(--bg-card);
+    padding: 1.5rem;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 1.75rem;
+    cursor: pointer;
+    color: var(--color-secondary);
+    padding: 0.25rem;
+}
+
+.hidden { display: none !important; }
+
+/* Elementos do Formulário */
+.form-group { margin-bottom: 1rem; }
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--color-secondary);
+}
+
+textarea, input[type="date"] {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: var(--bg-general);
+}
+
+/* Layout de Emojis */
+.emoji-selector {
+    display: flex;
+    justify-content: space-around;
+    padding: 0.25rem 0;
+}
+
+.emoji-selector input[type="radio"] { display: none; }
+.emoji-selector label {
+    font-size: 2.2rem;
+    cursor: pointer;
+    padding: 0.4rem;
+    border-radius: 8px;
+}
+
+.emoji-selector input[type="radio"]:checked + label {
+    background-color: var(--color-primary);
+}
+
+/* Switch de Cólica */
+.toggle-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-general);
+    padding: 0.75rem;
+    border-radius: 6px;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px; height: 26px;
+}
+.switch input { display: none; }
+.slider {
+    position: absolute; cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #ccc; transition: .3s;
+}
+.slider:before {
+    position: absolute; content: "";
+    height: 18px; width: 18px; left: 4px; bottom: 4px;
+    background-color: white; transition: .3s;
+}
+input:checked + .slider { background-color: var(--color-primary); }
+input:checked + .slider:before { transform: translateX(24px); }
+.slider.round { border-radius: 34px; }
+.slider.round:before { border-radius: 50%; }
+
+/* Áreas Condicionais */
+.conditional-area {
+    background-color: var(--bg-general);
+    padding: 1rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    border: 1px dashed var(--color-secondary);
+}
+
+.radio-vertical, .checkbox-subgroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+}
+
+.radio-vertical label, .checkbox-subgroup label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+}
+
+/* Estilos do Modal de Reset Customizado */
+.text-center { text-align: center; }
+.modal-danger-title { color: #A85751; margin-bottom: 0.75rem; }
+.modal-danger-text { font-size: 0.95rem; color: var(--color-secondary); margin-bottom: 1.5rem; line-height: 1.4; }
+.modal-actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+/* Tooltip Ocultada no Mobile Global */
+.tooltip { display: none; }
+
+/* =============================================================================
+   REGRAS PARA TELAS GRANDES (DESKTOP)
+   ============================================================================= */
+@media (min-width: 768px) {
+    .main-container {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 2rem;
+        padding: 2rem 1rem;
+    }
+
+    .main-header { padding: 1rem 2rem; }
+    .logo { font-size: 1.5rem; }
+
+    .calendar-section { padding: 1.5rem; }
+    .calendar-day:hover {
+        transform: scale(1.05);
+        z-index: 2;
+        transition: transform 0.1s ease;
+    }
+
+    .modal-overlay { align-items: center; }
+    .modal-content { border-radius: 8px; max-width: 460px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+    /* Ativa e restabelece a tooltip no Desktop */
+    .tooltip {
+        position: absolute;
+        background: #FFFFFF;
+        color: #333333;
+        padding: 0.6rem 0.9rem;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        z-index: 1000;
+        pointer-events: none;
+        display: block;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        border: 1px solid var(--border-color);
+        line-height: 1.4;
+    }
+
+    .tooltip.hidden { display: none !important; }
+}
+
+.main-footer {
+    background-color: var(--bg-card);
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: var(--color-secondary);
+    border-top: 1px solid var(--border-color);
+    margin-top: auto;
+}
+:root {
+    --bg-general: #F9F7F7;
+    --bg-card: #FFFFFF;
+    --color-primary: #B5EAD7;
+    --color-secondary: #7A8B99;
+    --color-alert: #FFDAC1;
+    --color-danger: #FFB7B2;
+    --text-dark: #333333;
+    --border-color: #E0E0E0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+body { background-color: var(--bg-general); color: var(--text-dark); display: flex; flex-direction: column; min-height: 100vh; font-size: 16px; }
+
+.main-header { background: var(--bg-card); padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); }
+.logo { font-weight: bold; color: var(--color-secondary); }
+
+.main-container { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 1rem; display: flex; flex-direction: column; gap: 1.5rem; }
+.summary-panel { display: flex; flex-direction: column; gap: 0.75rem; }
+.card { background: var(--bg-card); padding: 1.25rem; border-radius: 8px; border-left: 5px solid var(--color-secondary); box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+#card-periodo-fertil { border-left-color: #C7CEEA; }
+#card-proximo-ciclo { border-left-color: var(--color-primary); }
+.card h3 { font-size: 0.85rem; color: var(--color-secondary); text-transform: uppercase; margin-bottom: 0.25rem; }
+.card-data { font-size: 1.2rem; font-weight: bold; }
+.card-data.em-espera { font-size: 0.95rem; color: var(--color-secondary); font-weight: normal; font-style: italic; }
+
+.action-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.calendar-section { background: var(--bg-card); padding: 1rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+.calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.calendar-header h2 { font-size: 1.2rem; }
+.calendar-header button { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--color-secondary); padding: 0.5rem 1rem; }
+.calendar-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-weight: bold; font-size: 0.85rem; color: var(--color-secondary); margin-bottom: 0.5rem; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+
+.calendar-day { aspect-ratio: 1; background: var(--bg-general); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 0.95rem; cursor: pointer; border: 2px solid transparent; }
+.calendar-day.empty { background: transparent; cursor: default; }
+.calendar-day.menstrual { background-color: #FFB7B2 !important; }
+.calendar-day.fertil { background-color: #E2F0CB !important; }
+.calendar-day.alerta-fluxo { background-color: var(--color-alert) !important; }
+.calendar-day.tem-registro { border-color: var(--color-secondary); }
+
+.btn-primary, .btn-secondary-outline, .btn-danger-outline, .btn-danger { border: none; padding: 0.75rem; font-weight: bold; border-radius: 6px; cursor: pointer; font-size: 0.9rem; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+.btn-primary { background: var(--color-primary); color: #2C4A3E; }
+.btn-secondary-outline { background: transparent; border: 1px solid var(--color-secondary); color: var(--color-secondary); }
+.btn-danger-outline { background: transparent; border: 1px solid #FFB7B2; color: #A85751; }
+.btn-danger { background: var(--color-danger); color: #A85751; }
+.w-100 { width: 100%; }
+.text-center { text-align: center; }
+.color-danger { color: #A85751; }
+
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); display: flex; align-items: flex-end; justify-content: center; z-index: 100; }
+.modal-content { background: var(--bg-card); padding: 1.5rem; border-top-left-radius: 16px; border-top-right-radius: 16px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; }
+.close-modal { position: absolute; top: 1rem; right: 1rem; font-size: 1.75rem; cursor: pointer; color: var(--color-secondary); }
+.modal-desc { font-size: 0.95rem; color: var(--color-secondary); margin: 0.5rem 0 1.5rem; line-height: 1.4; }
+.hidden { display: none !important; }
+
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--color-secondary); }
+textarea, input[type="date"] { width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; font-size: 1rem; background: var(--bg-general); }
+
+.emoji-selector { display: flex; justify-content: space-around; }
+.emoji-selector input { display: none; }
+.emoji-selector label { font-size: 2.2rem; cursor: pointer; padding: 0.4rem; border-radius: 8px; }
+.emoji-selector input:checked + label { background: var(--color-primary); }
+
+.toggle-group { display: flex; justify-content: space-between; align-items: center; background: var(--bg-general); padding: 0.75rem; border-radius: 6px; }
+.switch { position: relative; display: inline-block; width: 50px; height: 26px; }
+.switch input { display: none; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: #ccc; transition: .3s; border-radius: 34px; }
+.slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 4px; bottom: 4px; background: white; transition: .3s; border-radius: 50%; }
+input:checked + .slider { background: var(--color-primary); }
+input:checked + .slider:before { transform: translateX(24px); }
+
+.conditional-area { background: var(--bg-general); padding: 1rem; border-radius: 6px; margin-bottom: 1rem; border: 1px dashed var(--color-secondary); }
+.radio-vertical, .checkbox-subgroup { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.5rem; }
+.radio-vertical label, .checkbox-subgroup label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; }
+
+.tooltip { display: none; }
+.main-footer { background: var(--bg-card); text-align: center; padding: 1rem; font-size: 0.8rem; color: var(--color-secondary); border-top: 1px solid var(--border-color); margin-top: auto; }
+
+@media (min-width: 768px) {
+    .main-container { display: grid; grid-template-columns: 320px 1fr; gap: 2rem; padding: 2rem 1rem; }
+    .modal-overlay { align-items: center; }
+    .modal-content { border-radius: 8px; max-width: 460px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .calendar-day:hover { transform: scale(1.05); z-index: 2; transition: transform 0.1s ease; }
+    .tooltip { position: absolute; background: #FFFFFF; color: #333333; padding: 0.6rem 0.9rem; border-radius: 6px; font-size: 0.85rem; z-index: 1000; pointer-events: none; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.15); border: 1px solid var(--border-color); line-height: 1.4; }
+    .tooltip.hidden { display: none !important; }
+}
